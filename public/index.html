@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flygjournal · Välj flygklubb</title>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css?v=8">
+<script type="module" src="/app.js?v=7"></script>
+</head>
+<body>
+<main id="welcome">
+<button type="button" class="themeSwitch" data-theme-switch>Solläge</button>
+<div class="landscape" aria-hidden="true"></div>
+<form id="enter" method="post">
+<div class="intro"><img src="/mark.svg" width="50" height="50" alt=""><h1>Flygjournal</h1></div>
+<p>Välj din flygklubb och din roll för dagen.</p>
+<label for="club">Flygklubb</label>
+<div class="pick"><select id="club" required>
+<option value="">Välj flygklubb</option>
+<option value="ssfk">Stockholms Segelflygklubb</option>
+<option value="new">Annan flygklubb</option>
+</select><i data-i="down"></i></div>
+<div id="custom" hidden><label for="clubName">Klubbens namn</label>
+<input id="clubName" maxlength="80" autocomplete="off" disabled></div>
+<fieldset id="roles" disabled>
+<legend>Din roll</legend>
+<div class="roleGrid">
+<label><input type="radio" name="role" value="Pilot" required><i data-i="air"></i>Pilot</label>
+<label><input type="radio" name="role" value="Segelflygledare" required><i data-i="people"></i>Segelflygledare</label>
+</div></fieldset>
+<div id="passwordBox" hidden>
+<label for="password" id="passwordLabel">Lösenord för segelflygledare</label>
+<input type="password" id="password" autocomplete="current-password" maxlength="160" disabled>
+<div id="repeatBox" hidden>
+<label for="repeat">Bekräfta lösenord</label>
+<input type="password" id="repeat" autocomplete="new-password" maxlength="160" disabled>
+</div>
+</div>
+<p id="entryError" role="alert" hidden></p>
+<button id="continue" class="primary" disabled>Öppna flygjournalen</button>
+<p class="hint" id="roleHint">Piloter kan läsa journalen. Segelflygledare kan även göra ändringar.</p>
+</form>
+</main>
+<div id="journal" hidden>
+<header><div class="wrap bar">
+<div class="brand"><img src="/mark.svg" alt="" width="42" height="42"><b id="activeClub"></b></div>
+<button type="button" class="themeSwitch" data-theme-switch>Solläge</button>
+<div class="tools"><button id="demo" data-icon="eye">Prova med exempel</button><div class="clock"><i data-i="clock"></i><time id="clock"></time></div>
+<button id="change" data-icon="people"><span id="activeRole"></span><small>Byt klubb eller roll</small></button></div>
+</div></header>
+<div id="sample" hidden>Exempelläge · Fiktiva flygningar sparas bara tills du lämnar sidan.</div>
+<section class="hero"><div class="wrap">
+<h1>Flygjournal</h1>
+<div class="dates"><div class="datebox">
+<button id="prev" aria-label="Föregående dag" data-icon="left"></button>
+<label class="calendar"><i data-i="calendar"></i><span id="dateText"></span><input id="date" type="date" min="1900-01-01" max="2099-12-31" aria-label="Välj datum"></label>
+<button id="next" aria-label="Nästa dag" data-icon="right"></button></div>
+<button id="today">Idag</button></div>
+</div></section>
+<main class="wrap">
+<section class="metrics" aria-label="Dagens summering">
+<div><i data-i="plane"></i><div>Flygningar<strong id="count">–</strong></div></div>
+<div><i data-i="air"></i><div>I luften<strong id="air">–</strong></div></div>
+<div><i data-i="clock"></i><div>Flygtid<strong id="total">–</strong></div></div>
+<div><i data-i="tow"></i><div>Bogsertid<strong id="towTotal">–</strong></div></div>
+</section>
+<div id="closedNotice" role="status" hidden></div>
+<div class="toolbar"><h2>Flygningar</h2><div class="tools">
+<button id="summaryCSV" data-icon="download" hidden>Ladda ner summering</button>
+<button id="staff" data-icon="people">Funktionärer</button><button id="export" data-icon="download">Exportera CSV</button>
+<button id="add" class="primary" data-icon="plus">Registrera flygning</button></div></div>
+<div class="team" id="team" hidden></div>
+<div id="alert" role="alert" hidden></div>
+<section class="panel">
+<div class="filters"><div class="tabs" role="group" aria-label="Filtrera flygstatus">
+<button data-tab="all" data-icon="list" aria-pressed="true">Alla</button>
+<button data-tab="waiting" data-icon="clock">Väntar</button>
+<button data-tab="flying" data-icon="air">I luften</button>
+<button data-tab="done" data-icon="check">Landade</button></div>
+<label class="search"><i data-i="search"></i><input id="search" type="search" placeholder="Sök pilot eller flygplan" aria-label="Sök pilot eller flygplan"></label></div>
+<div class="scroll"><table><thead><tr><th>Pilot</th><th>Flygplan</th><th>Typ</th><th>Start</th><th>Landning<br>bogserflygplan</th><th>Landning<br>segelflygplan</th><th>Flygtid</th><th>Status</th><th><span class="sr">Åtgärder</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="empty" hidden><i data-i="book"></i><h3></h3><p></p><button id="emptyAction"></button></div>
+</section>
+<footer><span id="result"></span><span id="mode"></span></footer>
+<details class="panel towing" id="towing">
+<summary><i data-i="tow"></i><span>Dagens bogseringar</span><small id="towInfo"></small><i data-i="down"></i></summary>
+<p id="towDescription"></p>
+<div class="scroll"><table id="towTable">
+<thead><tr><th>Bogserpilot</th><th>Bogserflygplan</th><th>Bogseringar</th><th>Sammanlagd tid</th></tr></thead>
+<tbody id="towRows"></tbody></table></div>
+<div class="towFoot"><span id="towNote"></span><button id="towCSV" data-icon="download">Exportera summering</button></div>
+</details>
+<details class="panel towing" id="lessons">
+<summary><i data-i="cap"></i><span>Dagens lärarflygningar</span><small id="lessonInfo"></small><i data-i="down"></i></summary>
+<p id="lessonDescription"></p>
+<div class="scroll"><table id="lessonTable">
+<thead><tr><th>Lärare</th><th>Typ av flygning</th><th>Flygplan</th><th>Flygningar</th><th>Flygtid</th></tr></thead>
+<tbody id="lessonRows"></tbody></table></div>
+<div class="towFoot"><span id="lessonNote"></span><button id="lessonCSV" data-icon="download">Exportera lärarsummering</button></div>
+</details>
+<div id="dayControls" hidden><span id="dayHint"></span><button id="finishDay" aria-describedby="dayHint">Avsluta dag</button></div>
+</main>
+<dialog id="dialog" aria-labelledby="modalHeading"><form id="form">
+<div class="head"><h2 id="modalHeading"></h2><button type="button" id="close" aria-label="Stäng" data-icon="close"></button></div>
+<div id="inputs"></div><div class="actions"><span id="error" role="alert"></span><button type="button" id="cancel">Avbryt</button><button class="primary" id="save">Spara</button></div>
+</form></dialog><div role="status" id="toast" hidden></div>
+</div>
+</body></html>

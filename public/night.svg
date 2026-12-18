@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x2="0.9" y2=".3"><stop stop-color="#030910"/><stop offset=".45" stop-color="#0b223d"/><stop offset="1" stop-color="#174267"/></linearGradient>
+<linearGradient id="mist" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#28516a" stop-opacity=".85"/></linearGradient>
+<linearGradient id="airframe" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".42" stop-color="#f9fcff"/><stop offset=".56" stop-color="#deebf8"/><stop offset="1" stop-color="#7897b5"/></linearGradient>
+<linearGradient id="glass" x2=".15" y2="1"><stop stop-color="#86bbdf"/><stop offset=".45" stop-color="#305481"/><stop offset="1" stop-color="#122d56"/></linearGradient>
+<linearGradient id="wing" x2=".1" y2=".9"><stop stop-color="#e6f4ff"/><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#b2cfe7"/></linearGradient>
+<path id="cloud" d="M0 56Q10 40 31 44Q46 18 78 30C100 -8 146 -7 166 10Q185 13 192 32Q216 28 228 45Q255 41 276 56Z"/>
+<g id="tree"><path d="M0 0l-4 11h2l-5 8h4l-6 10h18L3 19h4l-5-8h2Z"/></g>
+<g id="woods"><use href="#tree" x="1" y="6"/><use href="#tree" x="10"/><use href="#tree" x="19" y="3"/><use href="#tree" x="27" y="9"/><use href="#tree" x="35"/><use href="#tree" x="48" y="3"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h1600v300H0z"/><path fill="url(#mist)" d="M0 0h1600v285H0z"/>
+<g fill="#345777"><use href="#cloud" transform="translate(1340 66) scale(1.6 1.55)" opacity=".7"/><use href="#cloud" transform="translate(1220 124) scale(.8 .55)" opacity=".58"/><use href="#cloud" transform="translate(512 86) scale(1.35 .94)" opacity=".48"/><use href="#cloud" transform="translate(730 125) scale(.78 .52)" opacity=".74"/><use href="#cloud" transform="translate(480 26) scale(.63 .37)" opacity=".44"/><use href="#cloud" transform="translate(900 152) scale(.48 .26)" opacity=".68"/></g>
+<path d="M0 231Q182 197 339 223T615 202Q714 172 819 198T1018 197Q1074 168 1155 181T1364 170Q1515 132 1600 155V300H0" fill="#1d4055"/>
+<path d="M0 218Q88 202 260 231T530 222Q692 197 859 221Q969 231 1113 200T1312 202Q1427 226 1600 165V300H0" fill="#153149"/>
+<path d="M0 244Q240 209 417 253T757 253Q833 229 1022 222Q1174 213 1335 195T1600 202V300H0" fill="#0d263b"/>
+<path d="M0 268Q304 222 575 267L972 256Q1284 205 1600 206V300H0" fill="#133847"/>
+<path d="M790 285Q1140 235 1358 223L1600 201V300H800" fill="#16404a"/>
+<g fill="#081d26"><use href="#woods" transform="translate(1310 202) scale(.7)"/><use href="#woods" transform="translate(1350 197) scale(.8)"/><use href="#woods" transform="translate(1390 193)"/><use href="#woods" transform="translate(1444 183) scale(1.15)"/><use href="#woods" transform="translate(1500 170) scale(1.4)"/><use href="#woods" transform="translate(1570 152) scale(1.9)"/><path d="M1132 263L1600 194V300H1014Z"/></g>
+<path d="M0 273L1600 229V300H0" fill="#09171e"/>
+<g transform="translate(1095 123) rotate(-8)">
+<path d="M-45 -4L133 -83L143 -82L137 -78L18 2Z" fill="#7494b4"/>
+<path d="M-49 -7L130 -85L144 -83L8 -3Z" fill="url(#wing)"/>
+<path d="M128 -84L144 -83L132 -76L118 -79Z" fill="#e75238"/>
+<path d="M119 2L152 -43L165 -43L160 3L144 6Z" fill="url(#airframe)"/>
+<path d="M146 -34L152 -43H165L164 -34Z" fill="#e45238"/>
+<path d="M140 -39L201 -49L208 -47L162 -37L108 -27L100 -29Z" fill="#fff"/><path d="M100 -29l108 -18 -47 12Z" fill="#8baac4"/>
+<path d="M-161 -3Q-155 -12 -119 -13Q-87 -16 -37 -10L132 -3L161 -4L160 4L-24 8Q-84 18 -137 10Q-168 6 -161 -3" fill="url(#airframe)"/>
+<path d="M-144 -8Q-101 -35 -66 -11L-69 -5Q-115 -4 -144 -8" fill="url(#glass)"/>
+<path d="M-127 -14Q-111 -22 -93 -18Q-112 -17 -119 -13Z" fill="#d0ecff"/><path d="M-92 -18l5 13" stroke="#d3e2ef" stroke-width="2.5"/>
+<path d="M-161 1Q-115 8 -58 2L147 0Q91 4 -78 7Q-145 10 -161 1" fill="#1e61af"/>
+<path d="M-63 -1L4 -1L-308 78L-320 76Z" fill="#7293b4"/>
+<path d="M-54 -6Q-25 -8 7 -3L-306 74L-321 72Z" fill="url(#wing)"/>
+<path d="M-282 60L-273 66L-306 74L-321 72Z" fill="#ef563c"/>
+<path d="M-321 72l-5 -12 7 3 12 11Z" fill="#d73d2b"/>
+</g></svg>
+

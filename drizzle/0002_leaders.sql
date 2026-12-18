@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS leaders (
+  club TEXT PRIMARY KEY NOT NULL,
+  salt TEXT NOT NULL,
+  verifier TEXT NOT NULL,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  window_start INTEGER NOT NULL DEFAULT 0
+);

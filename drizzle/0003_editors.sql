@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS editors (
+  fingerprint TEXT PRIMARY KEY NOT NULL,
+  club TEXT NOT NULL,
+  actor TEXT NOT NULL,
+  expires INTEGER NOT NULL
+);

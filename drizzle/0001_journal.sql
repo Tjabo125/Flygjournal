@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS journals (
+  day TEXT PRIMARY KEY NOT NULL,
+  revision INTEGER NOT NULL,
+  data TEXT NOT NULL
+);
